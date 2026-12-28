@@ -1006,7 +1006,7 @@ button{font:inherit}button:focus-visible{outline:2px solid var(--choc);outline-o
       x.font = 'italic 40px "Playfair Display", serif'; x.fillStyle = '#3D2B2A'; x.fillText('— Vanya', 1320, blessingY + 88);
       x.strokeStyle = 'rgba(107,27,48,.3)'; x.lineWidth = 2; [920, 980, 1040].forEach(function(yy){ x.beginPath(); x.moveTo(1090, yy); x.lineTo(1560, yy); x.stroke(); });
       var blob = await new Promise(function(r){ c.toBlob(r, 'image/png'); });
-      var link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'amuna-birthday-postcard.png'; link.click();
+      var link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'banw-birthday-postcard.png'; link.click();
       setTimeout(function(){ URL.revokeObjectURL(link.href); }, 4000);
        btn.textContent = 'saved ♡';
     }catch(err){ btn.textContent = 'couldn’t save, try again'; }
