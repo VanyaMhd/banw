@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Banw’s birthday – make a wish & build a bouquet ♡</title>
+<title>A Birthday Wish for Banw ♡</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#FAF6EC;--butter:#F4E8BF;--blue:#B7CEDA;--choc:#3D2B2A;--sage:#A6AA91;--taupe:#B8A58F;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--script:'Caveat',cursive;box-sizing:border-box;color-scheme:light}
@@ -422,6 +422,15 @@ button{font:inherit}button:focus-visible{outline:2px solid var(--choc);outline-o
       <stop stop-color="#fff7e4"/><stop offset=".55" stop-color="#efdfc5"/><stop offset="1" stop-color="#d6bd9e"/>
     </linearGradient>
     <radialGradient id="dtShadow"><stop stop-color="#987659" stop-opacity=".23"/><stop offset="1" stop-color="#b59475" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dtStandPorcelain" x1="0" y1="0" x2=".12" y2="1">
+      <stop stop-color="#fffaf0"/><stop offset=".45" stop-color="#efe3ce"/><stop offset=".78" stop-color="#fff8e9"/><stop offset="1" stop-color="#d9c5aa"/>
+    </linearGradient>
+    <linearGradient id="dtStandStem" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#cfb99d"/><stop offset=".24" stop-color="#fffaf0"/><stop offset=".56" stop-color="#efe2cb"/><stop offset=".82" stop-color="#fff8e9"/><stop offset="1" stop-color="#c8b091"/>
+    </linearGradient>
+    <linearGradient id="dtStandBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#829eab" stop-opacity=".48"/><stop offset=".5" stop-color="#b5cbd0" stop-opacity=".78"/><stop offset="1" stop-color="#829eab" stop-opacity=".46"/>
+    </linearGradient>
     <radialGradient id="dtWash"><stop stop-color="#c69e82" stop-opacity=".27"/><stop offset="1" stop-color="#c69e82" stop-opacity="0"/></radialGradient>
     <filter id="dtEdge" x="-4%" y="-5%" width="108%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="2" seed="14" result="n"/>
@@ -484,6 +493,17 @@ button{font:inherit}button:focus-visible{outline:2px solid var(--choc);outline-o
       <use href="#dtFruitParfait" transform="translate(286 285) scale(.92)"/>
       <use href="#dtFruitParfait" transform="translate(316 281) scale(.88)"/>
       <use href="#dtFruitParfait" transform="translate(346 285) scale(.92)"/>
+    </g>
+    <g id="cake-stand" transform="translate(0 -10)" stroke-linejoin="round">
+      <ellipse cx="140" cy="332" rx="72" ry="5.5" fill="url(#dtShadow)"/>
+      <ellipse cx="140" cy="330" rx="51" ry="4.5" fill="url(#dtStandPorcelain)" stroke="#bba287" stroke-opacity=".58" stroke-width=".7"/>
+      <path d="M94 330Q140 335 186 330" fill="none" stroke="url(#dtStandBlue)" stroke-width="1.15"/>
+      <path d="M121 305C123 312 123 320 118 326Q140 333 162 326C157 320 157 312 159 305Z" fill="url(#dtStandStem)" stroke="#bba287" stroke-opacity=".53" stroke-width=".8"/>
+      <path d="M126 309C128 316 127 322 124 326M154 309C152 316 153 322 156 326" fill="none" stroke="#fffaf0" stroke-opacity=".82" stroke-width="1.25"/>
+      <path d="M20 300Q140 313 260 300L251 309Q140 321 29 309Z" fill="url(#dtStandPorcelain)" stroke="#b99d80" stroke-opacity=".62" stroke-width=".9"/>
+      <ellipse cx="140" cy="300.5" rx="120" ry="7" fill="url(#dtStandPorcelain)" stroke="#b99d80" stroke-opacity=".62" stroke-width=".9"/>
+      <path d="M23 302Q140 316 257 302" fill="none" stroke="url(#dtStandBlue)" stroke-width="1.65"/>
+      <path d="M32 306Q140 318 248 306" fill="none" stroke="#fffaf0" stroke-opacity=".9" stroke-width="1.1"/>
     </g>
   </g>
 </svg>
@@ -846,32 +866,56 @@ button{font:inherit}button:focus-visible{outline:2px solid var(--choc);outline-o
       glow.addColorStop(0,'#fff4d9'); glow.addColorStop(.18,color+'bb'); glow.addColorStop(.5,color+'48'); glow.addColorStop(1,color+'00');
       brush.fillStyle=glow; brush.fillRect(0,0,40,40); glows[color]=sprite;
     });
-    var radius=Math.min(130,w*.24,Math.max(10,(textTop-12)/2.3));
-    var cy=Math.max(radius, textTop-radius*1.12-8), bursts=[[-.37,.04,0],[-.19,-.12,180],[.19,-.12,310],[.37,.04,490],[0,-.45,650]];
+    var radius=Math.min(130,w*.24,Math.max(18,(textTop-52)/3));
+    var cy=Math.max(radius*1.2,textTop-radius*2.05-18), bursts=[[-.37,.04,0,.82],[-.19,-.12,180,.68],[.19,-.12,310,.74],[.37,.04,490,.82],[0,-.45,650,.62]], rockets=[], flashes=[];
     [0,1,2].forEach(function(round){ bursts.forEach(function(b,j){
-      var bx=Math.max(radius*.65,Math.min(w-radius*.65,cx+b[0]*w*(round?-1:1))), by=Math.max(radius*.7,cy+b[1]*radius);
-      for(var i=0;i<42;i++){
-        var a=i/42*Math.PI*2+Math.random()*.08, speed=radius*(1.7+Math.random()*.9);
-        particles.push({x:bx,y:by,vx:Math.cos(a)*speed*1.18,vy:Math.sin(a)*speed,delay:round*2900+b[2]+Math.random()*55,life:1.75+Math.random()*.5,color:palette[(i+j+round)%palette.length],size:.8+Math.random()*1.25});
+      var bx=Math.max(radius*.65,Math.min(w-radius*.65,cx+b[0]*w*(round?-1:1))), by=Math.min(textTop-radius*2.05-18,Math.max(radius*.7,cy+b[1]*radius));
+      var delay=round*2900+b[2], scale=b[3]*(.88+Math.random()*.2), tint=palette[(j+round)%palette.length];
+      flashes.push({x:bx,y:by,delay:delay,life:.28,color:tint,size:radius*(.3+scale*.1)});
+      rockets.push({x:bx+(Math.random()-.5)*radius*.15,y:Math.min(textTop-18,by+radius*(.82+Math.random()*.22)),endY:by,delay:Math.max(0,delay-480),life:.48,color:tint});
+      // Varied travel distances and a soft central flash keep each burst full and luminous, without a hollow ring.
+      var count=40+Math.floor(Math.random()*9), rotation=Math.random()*Math.PI*2;
+      for(var i=0;i<count;i++){
+        var a=rotation+i/count*Math.PI*2+(Math.random()-.5)*.075;
+        var speed=radius*(1.15+Math.random()*1.65)*scale;
+        particles.push({x:bx,y:by,angle:a,speed:speed,delay:delay+Math.random()*65,life:1.25+Math.random()*.55,color:palette[(i+j+round)%palette.length],size:1+Math.random()*1.1,gravity:6+Math.random()*5,trail:.075+Math.random()*.045});
+      }
+      for(var k=0;k<17;k++){
+        var sa=rotation+(k/17)*Math.PI*2+(Math.random()-.5)*.18;
+        particles.push({x:bx,y:by,angle:sa,speed:radius*(.65+Math.random()*1.55)*scale,delay:delay+Math.random()*100,life:.9+Math.random()*.48,color:palette[(k+j+round)%palette.length],size:.65+Math.random()*.6,gravity:8+Math.random()*5,trail:.045+Math.random()*.025});
       }
     }); });
     var start=performance.now();
     function drawFire(now){
       var elapsed=(now-start)%8700; ctx.clearRect(0,0,w,h);
-      ctx.save(); ctx.beginPath(); ctx.rect(0,0,w,Math.max(0,textTop-6)); ctx.clip();
+      flashes.forEach(function(f){
+        var t=(elapsed-f.delay)/1000; if(t<0 || t>f.life)return;
+        var alpha=1-t/f.life, r=f.size*(.55+t*1.25);
+        ctx.globalAlpha=alpha*.78; ctx.drawImage(glows[f.color],f.x-r,f.y-r,r*2,r*2);
+        ctx.globalAlpha=alpha*.58; ctx.fillStyle='#fff4da'; ctx.beginPath();ctx.arc(f.x,f.y,Math.max(1,r*.11),0,Math.PI*2);ctx.fill();
+      });
+      rockets.forEach(function(r){
+        var t=(elapsed-r.delay)/1000; if(t<0 || t>r.life)return;
+        var q=t/r.life, y=r.y+(r.endY-r.y)*q, fade=Math.min(1,q*3)*(1-q);
+        ctx.globalAlpha=fade*.8; ctx.strokeStyle=r.color; ctx.lineWidth=1.5; ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(r.x,y+14*(1-q));ctx.lineTo(r.x,y);ctx.stroke();
+        ctx.drawImage(glows[r.color],r.x-5,y-5,10,10);
+      });
       particles.forEach(function(p){
         var t=(elapsed-p.delay)/1000; if(t<0 || t>p.life)return;
-        var drag=(1-Math.exp(-2*t))/2, prev=Math.max(0,t-.055), pd=(1-Math.exp(-2*prev))/2;
-        var x=p.x+p.vx*drag, y=p.y+p.vy*drag+10*t*t;
-        var px=p.x+p.vx*pd, py=p.y+p.vy*pd+10*prev*prev;
-        var fade=Math.max(0,1-t/p.life), shimmer=.78+.22*Math.sin(t*29+p.x);
+        var prev=Math.max(0,t-p.trail), decay=Math.exp(-1.15*t);
+        var travel=(1-decay)/1.15, prevTravel=(1-Math.exp(-1.15*prev))/1.15;
+        var x=p.x+Math.cos(p.angle)*p.speed*travel, y=p.y+Math.sin(p.angle)*p.speed*travel+p.gravity*t*t;
+        var px=p.x+Math.cos(p.angle)*p.speed*prevTravel, py=p.y+Math.sin(p.angle)*p.speed*prevTravel+p.gravity*prev*prev;
+        var upperFade=Math.max(0,Math.min(1,(textTop-18-y)/Math.max(12,radius*.5)));
+        var fade=Math.pow(Math.max(0,1-t/p.life),.72)*upperFade, shimmer=.86+.14*Math.sin(t*19+p.x*.2);
         ctx.globalAlpha=fade*shimmer; ctx.strokeStyle=p.color; ctx.fillStyle=p.color;
-        var halo=5+p.size*3; ctx.drawImage(glows[p.color],x-halo,y-halo,halo*2,halo*2);
-        ctx.lineWidth=p.size*.85; ctx.lineCap='round'; ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
-        ctx.beginPath();ctx.arc(x,y,p.size*1.15,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#fff2cf'; ctx.beginPath();ctx.arc(x,y,p.size*.47,0,Math.PI*2);ctx.fill();
+        var halo=5+p.size*3.4; ctx.drawImage(glows[p.color],x-halo,y-halo,halo*2,halo*2);
+        ctx.lineWidth=p.size*.95; ctx.lineCap='round'; ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+        ctx.beginPath();ctx.arc(x,y,p.size*.9,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#fff2cf'; ctx.globalAlpha=fade*.68; ctx.beginPath();ctx.arc(x,y,p.size*.34,0,Math.PI*2);ctx.fill();
       });
-      ctx.restore(); ctx.globalAlpha=1; fireFrame=requestAnimationFrame(drawFire);
+      ctx.globalAlpha=1; fireFrame=requestAnimationFrame(drawFire);
     }
     fireFrame=requestAnimationFrame(drawFire);
   }
@@ -882,7 +926,7 @@ button{font:inherit}button:focus-visible{outline:2px solid var(--choc);outline-o
     var stage=$('dessertStage'); stage.appendChild(layer); layer.replaceChildren(); layer.classList.add('play');
     var w=stage.clientWidth, h=stage.clientHeight, sceneWidth=mount.closest('.story-scene').clientWidth;
     // SVG coordinates on the tabletop, behind the illustrated dishes and cake.
-    var restingSpots=[[-66,289],[-60,299],[-54,285],[-48,305],[-43,293],[-37,300],[-31,288],[-26,307],[-19,296],[-12,304],[-5,286],[3,299],[10,309],[18,290],[25,303],[32,296],[39,307],[46,299],[68,310],[103,309],[151,311],[190,309],[217,307],[239,294],[245,304],[251,286],[258,300],[265,308],[272,293],[280,303],[287,286],[295,307],[303,296],[310,304],[317,288],[324,300],[331,308],[338,292],[345,302]];
+    var restingSpots=[[-88,294],[-80,307],[-73,285],[-66,289],[-60,299],[-54,285],[-48,305],[-43,293],[-37,300],[-31,288],[-26,307],[-19,296],[-12,304],[-5,286],[3,299],[10,309],[18,290],[25,303],[32,296],[39,307],[46,299],[58,288],[68,310],[82,302],[96,291],[103,309],[117,300],[134,288],[151,311],[169,296],[181,307],[190,309],[205,290],[217,307],[229,298],[239,294],[245,304],[251,286],[258,300],[265,308],[272,293],[280,303],[287,286],[295,307],[303,296],[310,304],[317,288],[324,300],[331,308],[338,292],[345,302],[352,290],[360,304]];
     for(var round=0;round<1;round++){
     for(var i=0;i<restingSpots.length;i++){
       var kind=i%9===0?'heart':(i%3===0?'dot':'strip'), color=colors[i%colors.length];
@@ -899,8 +943,8 @@ button{font:inherit}button:focus-visible{outline:2px solid var(--choc);outline-o
       anchor.appendChild(contact); anchor.appendChild(piece); layer.appendChild(anchor);
       if(!reduce && piece.animate){
         var dx=(50-left)*w/100, dy=(18-top)*h/100;
-        var direction=i%2?-1:1, peak=direction*(.12+Math.random()*.32)*sceneWidth;
-        var midX=peak+(50-left)*w/100, spread=peak, lift=h*(.06+Math.random()*.19), midY=dy-lift;
+        var direction=i%2?-1:1, peak=direction*(.2+Math.random()*.4)*sceneWidth;
+        var midX=peak+(50-left)*w/100, spread=peak, lift=h*(.11+Math.random()*.23), midY=dy-lift;
         var timing={duration:2500+Math.random()*850,delay:round*2900+(i%6)*30,fill:'both'};
         animations.push(contact.animate([{opacity:0,offset:0},{opacity:0,offset:.84},{opacity:.8,offset:1}],timing));
         animations.push(piece.animate([
